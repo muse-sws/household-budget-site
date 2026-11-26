@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth Ledger — Reports</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Hearth <span>Ledger</span></a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="budget.html">Budget</a>
+      <a href="goals.html">Goals</a>
+      <a class="active" href="reports.html">Reports</a>
+    </nav>
+    <span class="month-tag">November 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Reports</h1>
+    <p class="lede">Six months of the Rivera household's money, side by side — and what the numbers are saying.</p>
+  </div>
+
+  <section class="stats" aria-label="Six month averages">
+    <div class="stat"><div class="kicker">Average income / month</div><div class="big" id="avg-income">$0</div><div class="sub">June – November 2026</div></div>
+    <div class="stat"><div class="kicker">Average spending / month</div><div class="big" id="avg-spent">$0</div><div class="sub">June – November 2026</div></div>
+    <div class="stat"><div class="kicker">Average saved / month</div><div class="big" id="avg-saved">$0</div><div class="sub">income minus spending</div></div>
+    <div class="stat green"><div class="kicker">Savings rate</div><div class="big" id="save-rate">0%</div><div class="sub">of income kept</div></div>
+  </section>
+
+  <section class="card" aria-label="Monthly trend">
+    <h2>Income vs spending, month by month</h2>
+    <div id="trend"></div>
+    <p class="sub"><span style="color:#1e4d3a">&#9632;</span> Income &nbsp; <span style="color:#c96f3f">&#9632;</span> Spending &nbsp;·&nbsp; November is partial, through the 25th.</p>
+  </section>
+
+  <div class="grid two">
+    <section class="card" aria-label="November by category">
+      <h2>November by category</h2>
+      <div id="by-category"></div>
+    </section>
+
+    <section class="card" aria-label="What the numbers say">
+      <h2>What the numbers say</h2>
+      <div id="insights"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-label="Biggest single costs">
+    <h2>Biggest single costs in November</h2>
+    <table>
+      <thead><tr><th>Date</th><th>What</th><th>Category</th><th class="num">Amount</th></tr></thead>
+      <tbody id="biggest"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Hearth Ledger — a household budget site that runs entirely from its own files, on a desktop and on a phone. Your figures stay on your device.</p>
+    <p><a href="index.html">Dashboard</a> · <a href="transactions.html">Transactions</a> · <a href="budget.html">Budget</a> · <a href="goals.html">Goals</a> · <a href="reports.html">Reports</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="reports.js"></script>
+</body>
+</html>

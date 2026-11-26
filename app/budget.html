@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth Ledger — Monthly Budget</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Hearth <span>Ledger</span></a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a class="active" href="budget.html">Budget</a>
+      <a href="goals.html">Goals</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <span class="month-tag">November 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>November budget</h1>
+    <p class="lede">The plan for the month, against what has actually been spent. Change any budget and save it — the dashboard and reports follow at once.</p>
+  </div>
+
+  <section class="stats" aria-label="Budget totals">
+    <div class="stat"><div class="kicker">Planned for November</div><div class="big" id="budget-total">$0</div><div class="sub">all categories</div></div>
+    <div class="stat"><div class="kicker">Spent so far</div><div class="big" id="spent-total">$0</div><div class="sub">not counting savings</div></div>
+    <div class="stat"><div class="kicker">Still in the plan</div><div class="big" id="remaining">$0</div><div class="sub">budget minus spent</div></div>
+    <div class="stat green"><div class="kicker">Over budget</div><div class="big" id="over-count">0</div><div class="sub">categories</div></div>
+  </section>
+
+  <div id="budget-callout"></div>
+
+  <section class="card" aria-label="Budgets by category">
+    <h2>By category</h2>
+    <p class="sub">Edit a monthly budget — it saves as soon as you leave the field. Amounts are in dollars.</p>
+    <table>
+      <thead><tr><th>Category</th><th>Monthly budget</th><th>Spent</th><th>Left</th><th>Status</th></tr></thead>
+      <tbody id="budget-rows"></tbody>
+    </table>
+    <p class="note" id="save-note" role="status"></p>
+  </section>
+
+  <section class="card" aria-label="How the budget was set">
+    <h2>How the Rivera budget was set</h2>
+    <p>Each category starts from the average of the last three months, then gets a small trim where the household wants to save. Housing is the rent plus insurance; groceries assumes five weekly shops; savings is paid first, on the 25th, before the month's fun money is touched. The plan leaves <b id="unbudgeted">$0</b> of November's income unbudgeted on purpose — a cushion for the dentist, the car, or a good week.</p>
+    <p><a href="reports.html">See how November compares with the last six months &rarr;</a></p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Hearth Ledger — a household budget site that runs entirely from its own files, on a desktop and on a phone. Your figures stay on your device.</p>
+    <p><a href="index.html">Dashboard</a> · <a href="transactions.html">Transactions</a> · <a href="budget.html">Budget</a> · <a href="goals.html">Goals</a> · <a href="reports.html">Reports</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="budget.js"></script>
+</body>
+</html>

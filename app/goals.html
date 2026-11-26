@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth Ledger — Savings Goals</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Hearth <span>Ledger</span></a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="index.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="budget.html">Budget</a>
+      <a class="active" href="goals.html">Goals</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <span class="month-tag">November 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Savings goals</h1>
+    <p class="lede">What the Riveras are saving for, and how close each goal is. Add money to a goal when a payday lands — or start a new one.</p>
+  </div>
+
+  <section class="stats" aria-label="Goals totals">
+    <div class="stat"><div class="kicker">Saved across goals</div><div class="big" id="goals-saved">$0</div><div class="sub">all four goals</div></div>
+    <div class="stat"><div class="kicker">Still to save</div><div class="big" id="goals-left">$0</div><div class="sub">to reach every target</div></div>
+    <div class="stat"><div class="kicker">Closest goal</div><div class="big" id="goals-closest">—</div><div class="sub" id="goals-closest-sub"></div></div>
+    <div class="stat green"><div class="kicker">This month's saving</div><div class="big" id="goals-month">$0</div><div class="sub">moved to savings in November</div></div>
+  </section>
+
+  <div class="grid main-side">
+    <section class="card" aria-label="Goals">
+      <h2>Your goals</h2>
+      <div id="goal-list"></div>
+    </section>
+
+    <div>
+      <section class="card" aria-label="Add money to a goal">
+        <h2>Add to a goal</h2>
+        <p class="sub">Move money you have already saved into one of the goals.</p>
+        <form id="contribute-form">
+          <div class="field"><label for="c-goal">Goal</label><select id="c-goal"></select></div>
+          <div class="field"><label for="c-amount">Amount ($)</label><input id="c-amount" type="number" min="1" step="1" placeholder="100" required></div>
+          <button type="submit">Add to goal</button>
+        </form>
+        <p class="note" id="c-note" role="status"></p>
+      </section>
+
+      <section class="card" aria-label="Start a new goal" style="margin-top:16px">
+        <h2>Start a new goal</h2>
+        <form id="new-goal-form">
+          <div class="field"><label for="n-name">Goal name</label><input id="n-name" type="text" placeholder="e.g. New bikes" required></div>
+          <div class="field"><label for="n-target">Target ($)</label><input id="n-target" type="number" min="1" step="1" placeholder="800" required></div>
+          <div class="field"><label for="n-note">Why this goal?</label><input id="n-note" type="text" placeholder="e.g. For the spring rides"></div>
+          <button type="submit">Create goal</button>
+        </form>
+        <p class="note" id="n-note-status" role="status"></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Hearth Ledger — a household budget site that runs entirely from its own files, on a desktop and on a phone. Your figures stay on your device.</p>
+    <p><a href="index.html">Dashboard</a> · <a href="transactions.html">Transactions</a> · <a href="budget.html">Budget</a> · <a href="goals.html">Goals</a> · <a href="reports.html">Reports</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="goals.js"></script>
+</body>
+</html>

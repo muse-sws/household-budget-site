@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth Ledger — Household Budget Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Hearth <span>Ledger</span></a>
+    <nav class="main" aria-label="Main navigation">
+      <a class="active" href="index.html">Dashboard</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="budget.html">Budget</a>
+      <a href="goals.html">Goals</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <span class="month-tag" id="month-tag">November 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Good evening, Riveras.</h1>
+    <p class="lede">Your household budget for November 2026 — what came in, what went out, and what is left for the last five days of the month.</p>
+  </div>
+
+  <section class="stats" aria-label="Month at a glance">
+    <div class="stat"><div class="kicker">Money in</div><div class="big" id="stat-income">$0</div><div class="sub">3 paydays so far</div></div>
+    <div class="stat"><div class="kicker">Spent</div><div class="big" id="stat-spent">$0</div><div class="sub">not counting savings</div></div>
+    <div class="stat"><div class="kicker">Moved to savings</div><div class="big" id="stat-saved">$0</div><div class="sub">emergency fund</div></div>
+    <div class="stat green"><div class="kicker">Left to spend</div><div class="big" id="stat-left">$0</div><div class="sub" id="stat-left-sub"></div></div>
+  </section>
+
+  <div class="grid main-side">
+    <section class="card" aria-label="Spending by category">
+      <h2>Where November's money went</h2>
+      <div class="donut-wrap">
+        <div id="donut"></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <p class="sub" id="donut-note"></p>
+    </section>
+
+    <section class="card" aria-label="Budget watch">
+      <h2>Budget watch</h2>
+      <p class="sub">Categories closest to — or over — their November budget.</p>
+      <div id="watch"></div>
+      <p style="margin-top:14px"><a href="budget.html">Open the full budget &rarr;</a></p>
+    </section>
+  </div>
+
+  <div class="grid main-side">
+    <section class="card" aria-label="Recent transactions">
+      <h2>Recent transactions</h2>
+      <table class="responsive">
+        <thead><tr><th>Date</th><th>What</th><th>Category</th><th class="num">Amount</th></tr></thead>
+        <tbody id="recent"></tbody>
+      </table>
+      <p style="margin-top:14px"><a href="transactions.html">See all 34 transactions &rarr;</a></p>
+    </section>
+
+    <section class="card" aria-label="Add a transaction">
+      <h2>Quick add</h2>
+      <p class="sub">Log a purchase or a payday as it happens. It saves on this device and updates every page.</p>
+      <form id="quick-add">
+        <div class="field"><label for="qa-date">Date</label><input id="qa-date" type="date" value="2026-11-25" required></div>
+        <div class="field"><label for="qa-desc">What was it?</label><input id="qa-desc" type="text" placeholder="e.g. Weekly shop" required></div>
+        <div class="field"><label for="qa-merchant">Where?</label><input id="qa-merchant" type="text" placeholder="e.g. GreenMart" required></div>
+        <div class="field"><label for="qa-category">Category</label><select id="qa-category"></select></div>
+        <div class="field"><label for="qa-amount">Amount ($) — negative for spending</label><input id="qa-amount" type="number" step="0.01" placeholder="-42.50" required></div>
+        <button type="submit">Add transaction</button>
+      </form>
+      <p class="note" id="qa-note" role="status"></p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h3>Savings snapshot</h3>
+      <div id="goals-snapshot"></div>
+      <p style="margin-top:12px"><a href="goals.html">Open savings goals &rarr;</a></p>
+    </section>
+  </div>
+
+  <section class="card" aria-label="This week">
+    <h2>Before the month ends</h2>
+    <div id="advice"></div>
+    <p><button class="ghost" id="reset-demo" type="button">Reset to the November sample data</button>
+    <span class="note">Use this if you have been trying the editing tools and want the original figures back.</span></p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Hearth Ledger — a household budget site that runs entirely from its own files, on a desktop and on a phone. Your figures stay on your device.</p>
+    <p><a href="index.html">Dashboard</a> · <a href="transactions.html">Transactions</a> · <a href="budget.html">Budget</a> · <a href="goals.html">Goals</a> · <a href="reports.html">Reports</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
